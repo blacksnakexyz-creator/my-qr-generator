@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QRForge - Professional QR Code Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <link href="https://unpkg.com/splitting@1.0.6/dist/splitting.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background-color: #F7FAFC; }
+        .hero-bg { background: linear-gradient(135deg, #2D3748 0%, #4A5568 100%); }
+        .accent-teal { color: #4FD1C7; }
+        .accent-amber { color: #F6AD55; }
+        .bg-accent-teal { background-color: #4FD1C7; }
+        .bg-accent-amber { background-color: #F6AD55; }
+        .qr-preview { 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .qr-preview:hover { transform: translateY(-2px); box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
+        .control-panel { background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .btn-primary { background: #4FD1C7; color: white; transition: all 0.3s ease; }
+        .btn-primary:hover { background: #38B2AC; transform: translateY(-1px); }
+        .btn-secondary { background: #F6AD55; color: white; transition: all 0.3s ease; }
+        .btn-secondary:hover { background: #ED8936; transform: translateY(-1px); }
+        .input-field { border: 2px solid #E2E8F0; transition: all 0.3s ease; }
+        .input-field:focus { border-color: #4FD1C7; box-shadow: 0 0 0 3px rgba(79, 209, 199, 0.1); }
+        .feature-card { background: white; border-radius: 12px; transition: all 0.3s ease; }
+        .feature-card:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .particle-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .content-layer { position: relative; z-index: 1; }
+        .splide__arrow { background: #4FD1C7 !important; }
+        .splide__arrow:hover { background: #38B2AC !important; }
+        .logo-upload-area { border: 2px dashed #4FD1C7; transition: all 0.3s ease; }
+        .logo-upload-area:hover { border-color: #38B2AC; background-color: rgba(79, 209, 199, 0.05); }
+        .batch-entry { background: #F7FAFC; border-radius: 8px; border-left: 4px solid #4FD1C7; }
+        .validation-success { color: #48BB78; }
+        .validation-error { color: #F56565; }
+        .validation-warning { color: #F6AD55; }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="resources/icons/logo.png" alt="QRForge" class="h-8 w-8">
+                    <span class="text-xl font-bold text-gray-900">QRForge</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-900 font-medium border-b-2 border-teal-500 pb-1">Generator</a>
+                    <a href="examples.html" class="text-gray-600 hover:text-gray-900 transition-colors">Examples</a>
+                    <a href="help.html" class="text-gray-600 hover:text-gray-900 transition-colors">Help</a>
+                    <a href="about.html" class="text-gray-600 hover:text-gray-900 transition-colors">About</a>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-600 hover:text-gray-900">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg pt-20 pb-12 relative overflow-hidden">
+        <div id="particle-container" class="particle-bg"></div>
+        <div class="content-layer max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                    Professional <span class="accent-amber">QR Code</span> Generator
+                </h1>
+                <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                    Create stunning, customizable QR codes with real-time preview and advanced features. 
+                    Perfect for business, marketing, and personal use.
+                </p>
+                <div class="flex justify-center space-x-4">
+                    <button onclick="scrollToGenerator()" class="btn-primary px-8 py-3 rounded-lg font-semibold">
+                        Start Creating
+                    </button>
+                    <a href="examples.html" class="btn-secondary px-8 py-3 rounded-lg font-semibold">
+                        View Examples
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Generator Interface -->
+    <section id="generator" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Left Panel - Input Controls -->
+                <div class="lg:col-span-4">
+                    <div class="control-panel p-6 sticky top-24">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">QR Code Content</h2>
+                        
+                        <!-- QR Type Selector -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">QR Code Type</label>
+                            <select id="qrType" class="input-field w-full px-4 py-3 rounded-lg focus:outline-none">
+                                <option value="url">Website URL</option>
+                                <option value="text">Plain Text</option>
+                                <option value="email">Email Address</option>
+                                <option value="phone">Phone Number</option>
+                                <option value="wifi">WiFi Network</option>
+                                <option value="sms">SMS Message</option>
+                                <option value="vcard">Business Card (VCard)</option>
+                                <option value="event">Calendar Event</option>
+                            </select>
+                        </div>
+
+                        <!-- Dynamic Input Fields -->
+                        <div id="inputFields" class="space-y-4 mb-6">
+                            <!-- Fields will be dynamically generated based on QR type -->
+                        </div>
+
+                        <!-- Input Validation -->
+                        <div id="validationStatus" class="mb-4">
+                            <div class="validation-success text-sm" id="validationMessage">
+                                Ready to generate QR code
+                            </div>
+                        </div>
+
+                        <!-- Batch Mode Toggle -->
+                        <div class="mb-6">
+                            <label class="flex items-center space-x-3 cursor-pointer">
+                                <input type="checkbox" id="batchMode" class="form-checkbox h-5 w-5 text-teal-600">
+                                <span class="text-sm font-medium text-gray-700">Batch Generation Mode</span>
+                            </label>
+                        </div>
+
+                        <!-- Batch Entries -->
+                        <div id="batchEntries" class="hidden space-y-3 mb-6">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-sm font-medium text-gray-700">Batch Entries</h3>
+                                <button id="addBatchEntry" class="text-teal-600 hover:text-teal-700 text-sm font-medium">
+                                    + Add Entry
+                                </button>
+                            </div>
+                            <div id="batchList" class="space-y-2 max-h-40 overflow-y-auto">
+                                <!-- Batch entries will be added here -->
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button id="generateBtn" class="btn-primary w-full py-3 rounded-lg font-semibold">
+                            Generate QR Code
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Center Panel - QR Preview -->
+                <div class="lg:col-span-4">
+                    <div class="qr-preview p-8 text-center">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Live Preview</h2>
+                        
+                        <!-- QR Code Display -->
+                        <div id="qrDisplay" class="mb-6 flex justify-center items-center min-h-64">
+                            <div class="text-gray-400">
+                                <svg class="w-24 h-24 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                                </svg>
+                                <p class="text-lg">Enter content to generate QR code</p>
+                            </div>
+                        </div>
+
+                        <!-- Scan Quality Indicator -->
+                        <div id="qualityIndicator" class="mb-4 hidden">
+                            <div class="flex items-center justify-center space-x-2">
+                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                                <span class="text-sm text-gray-600">Excellent scan quality</span>
+                            </div>
+                        </div>
+
+                        <!-- Download Options -->
+                        <div id="downloadOptions" class="hidden space-y-3">
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="downloadQR('png')" class="btn-primary py-2 px-4 rounded-lg text-sm font-medium">
+                                    Download PNG
+                                </button>
+                                <button onclick="downloadQR('svg')" class="btn-secondary py-2 px-4 rounded-lg text-sm font-medium">
+                                    Download SVG
+                                </button>
+                            </div>
+                            <button onclick="downloadQR('pdf')" class="btn-primary w-full py-2 px-4 rounded-lg text-sm font-medium">
+                                Download PDF (Print Ready)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel - Customization -->
+                <div class="lg:col-span-4">
+                    <div class="control-panel p-6 sticky top-24">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6">Customization</h2>
+                        
+                        <!-- Size Control -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Size</label>
+                            <input type="range" id="qrSize" min="100" max="800" value="256" 
+                                   class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>100px</span>
+                                <span id="sizeValue">256px</span>
+                                <span>800px</span>
+                            </div>
+                        </div>
+
+                        <!-- Color Controls -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Foreground</label>
+                                <input type="color" id="foregroundColor" value="#000000" 
+                                       class="w-full h-10 rounded-lg border-2 border-gray-200 cursor-pointer">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Background</label>
+                                <input type="color" id="backgroundColor" value="#ffffff" 
+                                       class="w-full h-10 rounded-lg border-2 border-gray-200 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Error Correction Level -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Error Correction</label>
+                            <select id="errorLevel" class="input-field w-full px-4 py-3 rounded-lg focus:outline-none">
+                                <option value="L">Low (7%)</option>
+                                <option value="M" selected>Medium (15%)</option>
+                                <option value="Q">Quartile (25%)</option>
+                                <option value="H">High (30%)</option>
+                            </select>
+                        </div>
+
+                        <!-- Logo Upload -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Add Logo</label>
+                            <div id="logoUpload" class="logo-upload-area p-4 rounded-lg text-center cursor-pointer">
+                                <svg class="w-8 h-8 mx-auto mb-2 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                </svg>
+                                <p class="text-sm text-gray-600">Drop logo here or click to upload</p>
+                                <p class="text-xs text-gray-400 mt-1">PNG, JPG up to 2MB</p>
+                            </div>
+                            <input type="file" id="logoFile" accept="image/*" class="hidden">
+                            <div id="logoPreview" class="hidden mt-3">
+                                <img id="logoImg" class="h-16 w-16 rounded-lg mx-auto object-cover">
+                                <button onclick="removeLogo()" class="text-red-500 text-xs mt-2 hover:text-red-600">Remove Logo</button>
+                            </div>
+                        </div>
+
+                        <!-- Style Presets -->
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Style Presets</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="applyPreset('corporate')" class="p-3 border-2 border-gray-200 rounded-lg hover:border-teal-500 transition-colors text-sm">
+                                    Corporate
+                                </button>
+                                <button onclick="applyPreset('creative')" class="p-3 border-2 border-gray-200 rounded-lg hover:border-teal-500 transition-colors text-sm">
+                                    Creative
+                                </button>
+                                <button onclick="applyPreset('minimal')" class="p-3 border-2 border-gray-200 rounded-lg hover:border-teal-500 transition-colors text-sm">
+                                    Minimal
+                                </button>
+                                <button onclick="applyPreset('vibrant')" class="p-3 border-2 border-gray-200 rounded-lg hover:border-teal-500 transition-colors text-sm">
+                                    Vibrant
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Save Preset -->
+                        <button onclick="savePreset()" class="w-full py-2 px-4 border-2 border-teal-500 text-teal-600 rounded-lg hover:bg-teal-50 transition-colors text-sm font-medium">
+                            Save Current Style
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Codes Carousel -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Recent Codes</h2>
+            <div class="splide" id="recentCodesCarousel">
+                <div class="splide__track">
+                    <ul class="splide__list" id="recentCodesList">
+                        <!-- Recent codes will be populated here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Powerful Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card p-6">
+                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Real-time Preview</h3>
+                    <p class="text-gray-600">See your QR code update instantly as you type with live preview technology.</p>
+                </div>
+                
+                <div class="feature-card p-6">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Multiple Formats</h3>
+                    <p class="text-gray-600">Export in PNG, SVG, and PDF formats for both digital and print use.</p>
+                </div>
+                
+                <div class="feature-card p-6">
+                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Full Customization</h3>
+                    <p class="text-gray-600">Customize colors, add logos, and adjust styling to match your brand.</p>
+                </div>
+                
+                <div class="feature-card p-6">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Batch Generation</h3>
+                    <p class="text-gray-600">Create multiple QR codes at once with our efficient batch processing.</p>
+                </div>
+                
+                <div class="feature-card p-6">
+                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Scan Optimization</h3>
+                    <p class="text-gray-600">Automatically optimized for maximum scan reliability and speed.</p>
+                </div>
+                
+                <div class="feature-card p-6">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Privacy First</h3>
+                    <p class="text-gray-600">All processing happens locally in your browser. No data is sent to servers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <img src="resources/icons/logo.png" alt="QRForge" class="h-8 w-8">
+                    <span class="text-xl font-bold">QRForge</span>
+                </div>
+                <p class="text-gray-400 mb-4">Professional QR Code Generator</p>
+                <p class="text-sm text-gray-500">
+                    © 2025 QRForge. All rights reserved. Built with modern web technologies.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

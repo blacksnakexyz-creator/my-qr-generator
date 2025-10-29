@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Documentation - QRForge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background-color: #F7FAFC; }
+        .hero-bg { background: linear-gradient(135deg, #2D3748 0%, #4A5568 100%); }
+        .accent-teal { color: #4FD1C7; }
+        .accent-amber { color: #F6AD55; }
+        .bg-accent-teal { background-color: #4FD1C7; }
+        .bg-accent-amber { background-color: #F6AD55; }
+        .help-card { 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .help-card:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12); 
+        }
+        .btn-primary { background: #4FD1C7; color: white; transition: all 0.3s ease; }
+        .btn-primary:hover { background: #38B2AC; transform: translateY(-1px); }
+        .faq-item { 
+            border-bottom: 1px solid #E2E8F0; 
+            transition: all 0.3s ease;
+        }
+        .faq-item:hover { background-color: #F7FAFC; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+        .faq-answer.open { max-height: 200px; }
+        .search-input { 
+            border: 2px solid #E2E8F0; 
+            transition: all 0.3s ease;
+        }
+        .search-input:focus { 
+            border-color: #4FD1C7; 
+            box-shadow: 0 0 0 3px rgba(79, 209, 199, 0.1); 
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="resources/icons/logo.png" alt="QRForge" class="h-8 w-8">
+                    <span class="text-xl font-bold text-gray-900">QRForge</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-gray-900 transition-colors">Generator</a>
+                    <a href="examples.html" class="text-gray-600 hover:text-gray-900 transition-colors">Examples</a>
+                    <a href="help.html" class="text-gray-900 font-medium border-b-2 border-teal-500 pb-1">Help</a>
+                    <a href="about.html" class="text-gray-600 hover:text-gray-900 transition-colors">About</a>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-600 hover:text-gray-900">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                    Help & <span class="accent-amber">Documentation</span>
+                </h1>
+                <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                    Everything you need to know about creating and using QR codes effectively. Get answers to common questions and learn best practices.
+                </p>
+                
+                <!-- Search Bar -->
+                <div class="max-w-md mx-auto">
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Search help articles..." 
+                               class="search-input w-full px-4 py-3 pl-12 rounded-lg focus:outline-none">
+                        <svg class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Start Guide -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Quick Start Guide</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <div class="help-card p-6 text-center">
+                    <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-teal-600">1</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Choose Type</h3>
+                    <p class="text-gray-600">Select the type of QR code you want to create: URL, text, email, WiFi, and more.</p>
+                </div>
+
+                <div class="help-card p-6 text-center">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-amber-600">2</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Enter Content</h3>
+                    <p class="text-gray-600">Fill in the required information based on your chosen QR code type.</p>
+                </div>
+
+                <div class="help-card p-6 text-center">
+                    <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-teal-600">3</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Customize</h3>
+                    <p class="text-gray-600">Adjust colors, size, and add your logo to match your brand identity.</p>
+                </div>
+
+                <div class="help-card p-6 text-center">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-2xl font-bold text-amber-600">4</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Download</h3>
+                    <p class="text-gray-600">Generate and download your QR code in PNG, SVG, or PDF format.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Categories -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Help Categories</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="help-card p-6">
+                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Getting Started</h3>
+                    <p class="text-gray-600 mb-4">Learn the basics of QR code creation and how to use our generator effectively.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li>• Creating your first QR code</li>
+                        <li>• Understanding QR code types</li>
+                        <li>• Input validation tips</li>
+                        <li>• Basic customization</li>
+                    </ul>
+                </div>
+
+                <div class="help-card p-6">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Customization</h3>
+                    <p class="text-gray-600 mb-4">Master advanced styling options to create branded and visually appealing QR codes.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li>• Color customization</li>
+                        <li>• Logo integration</li>
+                        <li>• Style presets</li>
+                        <li>• Brand alignment</li>
+                    </ul>
+                </div>
+
+                <div class="help-card p-6">
+                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Export & Formats</h3>
+                    <p class="text-gray-600 mb-4">Understand different export formats and how to use them for various applications.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li>• PNG for digital use</li>
+                        <li>• SVG for scalability</li>
+                        <li>• PDF for print</li>
+                        <li>• Resolution guidelines</li>
+                    </ul>
+                </div>
+
+                <div class="help-card p-6">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">QR Code Types</h3>
+                    <p class="text-gray-600 mb-4">Explore different QR code types and their specific use cases and requirements.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li>• URL and website links</li>
+                        <li>• Contact information (VCard)</li>
+                        <li>• WiFi network access</li>
+                        <li>• Event calendar entries</li>
+                    </ul>
+                </div>
+
+                <div class="help-card p-6">
+                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Best Practices</h3>
+                    <p class="text-gray-600 mb-4">Learn industry best practices for creating effective and reliable QR codes.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li>• Scanning optimization</li>
+                        <li>• Size and placement</li>
+                        <li>• Testing procedures</li>
+                        <li>• Error correction levels</li>
+                    </ul>
+                </div>
+
+                <div class="help-card p-6">
+                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Troubleshooting</h3>
+                    <p class="text-gray-600 mb-4">Solve common issues and problems you might encounter when creating QR codes.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li>• Scanning problems</li>
+                        <li>• Formatting issues</li>
+                        <li>• Compatibility concerns</li>
+                        <li>• Performance optimization</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 text-center mb-12">Frequently Asked Questions</h2>
+            <div class="bg-white rounded-lg shadow-sm">
+                
+                <div class="faq-item">
+                    <button onclick="toggleFAQ(1)" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50">
+                        <span class="font-semibold text-gray-900">What types of QR codes can I create?</span>
+                        <svg id="icon-1" class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="answer-1" class="faq-answer px-6 pb-4">
+                        <p class="text-gray-600">QRForge supports 8 different QR code types: Website URLs, plain text, email addresses, phone numbers, WiFi networks, SMS messages, business cards (VCard), and calendar events. Each type is optimized for its specific use case and provides the best user experience.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button onclick="toggleFAQ(2)" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50">
+                        <span class="font-semibold text-gray-900">How do I ensure my QR code scans properly?</span>
+                        <svg id="icon-2" class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="answer-2" class="faq-answer px-6 pb-4">
+                        <p class="text-gray-600">For optimal scanning, use high contrast colors (dark on light), make the QR code at least 2x2 cm for print materials, and test with multiple devices. Our generator automatically optimizes error correction levels and provides real-time quality feedback.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button onclick="toggleFAQ(3)" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50">
+                        <span class="font-semibold text-gray-900">Can I add my logo to QR codes?</span>
+                        <svg id="icon-3" class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="answer-3" class="faq-answer px-6 pb-4">
+                        <p class="text-gray-600">Yes! You can upload your logo in PNG or JPG format up to 2MB. The logo will be centered in the QR code and automatically sized to maintain scannability. We recommend using a simple, high-contrast logo for best results.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button onclick="toggleFAQ(4)" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50">
+                        <span class="font-semibold text-gray-900">What export formats are available?</span>
+                        <svg id="icon-4" class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="answer-4" class="faq-answer px-6 pb-4">
+                        <p class="text-gray-600">QRForge offers three export formats: PNG for digital use and web embedding, SVG for scalable vector graphics that work at any size, and PDF for print-ready materials. Each format is optimized for its intended use case.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button onclick="toggleFAQ(5)" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50">
+                        <span class="font-semibold text-gray-900">Is my data secure when creating QR codes?</span>
+                        <svg id="icon-5" class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="answer-5" class="faq-answer px-6 pb-4">
+                        <p class="text-gray-600">Absolutely! All QR code generation happens locally in your browser. No data is sent to our servers, ensuring complete privacy and security. Your information never leaves your device, making QRForge perfect for sensitive business information.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button onclick="toggleFAQ(6)" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50">
+                        <span class="font-semibold text-gray-900">Can I create multiple QR codes at once?</span>
+                        <svg id="icon-6" class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="answer-6" class="faq-answer px-6 pb-4">
+                        <p class="text-gray-600">Yes! Use our batch generation feature to create multiple QR codes simultaneously. This is perfect for creating sets of QR codes for different products, locations, or marketing campaigns with consistent styling.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button onclick="toggleFAQ(7)" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50">
+                        <span class="font-semibold text-gray-900">What size should my QR code be?</span>
+                        <svg id="icon-7" class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="answer-7" class="faq-answer px-6 pb-4">
+                        <p class="text-gray-600">For print materials, minimum 2x2 cm (0.8x0.8 inches) is recommended. For digital use, at least 100x100 pixels. Larger QR codes scan more reliably from greater distances. Our generator supports sizes from 100px to 800px.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button onclick="toggleFAQ(8)" class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-50">
+                        <span class="font-semibold text-gray-900">How do I test my QR code?</span>
+                        <svg id="icon-8" class="w-5 h-5 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div id="answer-8" class="faq-answer px-6 pb-4">
+                        <p class="text-gray-600">Test your QR code with multiple devices and scanning apps before finalizing. Try different lighting conditions and distances. Our live preview shows scan quality in real-time, helping you optimize before downloading.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Support -->
+    <section class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Still Need Help?</h2>
+            <p class="text-xl text-gray-600 mb-8">
+                Can't find what you're looking for? Our support team is here to help you create the perfect QR codes.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="index.html" class="btn-primary px-8 py-3 rounded-lg font-semibold">
+                    Try the Generator
+                </a>
+                <a href="about.html" class="border-2 border-teal-500 text-teal-600 px-8 py-3 rounded-lg font-semibold hover:bg-teal-50 transition-colors">
+                    Contact Support
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <img src="resources/icons/logo.png" alt="QRForge" class="h-8 w-8">
+                    <span class="text-xl font-bold">QRForge</span>
+                </div>
+                <p class="text-gray-400 mb-4">Professional QR Code Generator</p>
+                <p class="text-sm text-gray-500">
+                    © 2025 QRForge. All rights reserved. Built with modern web technologies.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle FAQ items
+        function toggleFAQ(id) {
+            const answer = document.getElementById(`answer-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            
+            if (answer.classList.contains('open')) {
+                answer.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Close all other FAQs
+                document.querySelectorAll('.faq-answer').forEach(el => {
+                    el.classList.remove('open');
+                });
+                document.querySelectorAll('[id^="icon-"]').forEach(el => {
+                    el.style.transform = 'rotate(0deg)';
+                });
+                
+                // Open clicked FAQ
+                answer.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('span').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer p').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = searchTerm ? 'none' : 'block';
+                }
+            });
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate help cards
+            anime({
+                targets: '.help-card',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 600,
+                delay: anime.stagger(100),
+                easing: 'easeOutQuart'
+            });
+        });
+    </script>
+</body>
+</html>
